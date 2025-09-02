@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+  <script src="./assets/js/color-modes.js"></script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="" />
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors" />
+  <meta name="generator" content="Hugo 0.122.0" />
+  <link rel="icon" type="image/svg" href="./images/titleIcon.png">
+  <title>Audi | Luxury Sports Cars</title>
+
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/" />
+  <link rel="stylesheet" href="carousel.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3" />
+
+  <link href="./assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script>
+    window.onload=function(){
+      var url=document.location.href,
+        params=url.split('?')[1].split('&'),
+        data={}, tmp;
+      for(var i=0,l=params.length;i<l;i++){
+        tmp=params[i].split('=');
+        data[tmp[0]]=tmp[1];
+      }
+      if(data.name!=''){
+        console.log(data.name);
+        (data.name!='')?document.getElementById("login-toggle").style.display='none':document.getElementById("login-toggle").style.display='';
+      }
+    }
+  </script>
+  <style>
+    body{
+      background-color: white;
+      font-family: Porsche Next, Arial Narrow, Arial, Heiti SC, SimHei, sans-serif;
+      min-width: 300px;
+    }
+    /* .header-img {
+      background-image: url("../images/ex1.jpg");
+    } */
+
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    .nav-container {
+      margin: 1%;
+      display: flex;
+      flex-wrap: inherit;
+      justify-content: space-between;
+      width: 95%;
+    }
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .navbar-dark .navbar-toggler-icon {
+      background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"%3E%3Cpath stroke="rgba%280, 0, 0, 0.5%29" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"/%3E%3C/svg%3E');
+    }
+
+    #navbarNav a{
+      color: white;
+    }
+
+    #navbarNav a:hover{
+      background-color: #ffffff36;
+    }
+
+    /* Footer Section */
+    .footer-section {
+      background-color: #212529;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 14px;
+      position: absolute;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
+      }
+    }
+
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: rgba(0, 0, 0, 0.1);
+      border: solid rgba(0, 0, 0, 0.15);
+      border-width: 1px 0;
+      box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+        inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+    }
+
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
+
+    .bi {
+      vertical-align: -0.125em;
+      fill: currentColor;
+    }
+
+    /* nav
+      {
+        height: 12%;
+      } */
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
+
+
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel{
+      margin-top: 3.2%;
+    }
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
+
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
+
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+
+    .imgContainer {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .images {
+      position: relative;
+      padding: 0 !important;
+      width: calc(100% / 3);
+      aspect-ratio: 6/4;
+    }
+
+    .highlightBold1 {
+      font-weight: bold;
+      font-size: 32pt;
+      display: flex;
+      justify-content: center;
+      color: white;
+    }
+
+    .highlightBold2 {
+      font-weight: bold;
+      font-size: 32pt;
+      display: flex;
+      justify-content: center;
+      /* color: white; */
+      color: white;
+      /* background-color: #a29d9d73; */
+    }
+
+    .highlightBold3 {
+      font-weight: bold;
+      font-size: 32pt;
+      display: flex;
+      justify-content: center;
+      color: white;
+      margin: auto;
+    }
+
+    .opacity-75 {
+      display: flex;
+      justify-content: center;
+      color: white;
+    }
+
+    .col-md-5 {
+      justify-content: center;
+      display: flex;
+    }
+
+    .container {
+      margin: 2%;
+    }
+
+    .imgContainer {
+      width: 95vw;
+    }
+
+    p {
+      margin: 0% 15px 1rem 15px;
+    }
+
+    .lead {
+      margin-top: revert;
+    }
+
+    .row {
+      margin-left: calc(-.3 * var(--bs-gutter-x));
+      margin-right: 0;
+    }
+
+    .featurette-heading {
+      letter-spacing: -.05rem;
+      margin: 0% 15px 0% 15px;
+      /* font-weight: bold; */
+    }
+
+    .images>img {
+      position: absolute;
+    }
+
+    .carName {
+      padding: 3%;
+      display: flex;
+      position: absolute;
+      flex-wrap: wrap;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      align-content: stretch;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    main,.text-body-secondary{
+      color: #212529 !important;
+    }
+    .carName>button {
+      width: 35%;
+      height: 15%;
+      font-size: calc(100%/1.3);
+    }
+
+    .view-btn {
+      background-color: black;
+      color: white;
+      border-radius: 20px;
+      border: black;
+    }
+
+    .view-btn:hover {
+      background-color: white;
+      color: black;
+    }
+
+    .carName>span {
+      color: black;
+      font-weight: bold;
+      font-size: 1.2em;
+      width: fit-content;
+      background-color: #fff;
+      border-radius: 5px;
+      padding: 0 2%;
+    }
+
+    /* li>.dropdown-item{
+        background-color: black !important;
+      } */
+    #bd-theme {
+      background-color: black !important;
+      border-color: black !important;
+    }
+
+
+    @media screen and (max-width:768px) {
+
+      /* .imgContainer {
+          flex-direction: row;
+        } */
+      .images {
+        width: calc(100%/2);
+      }
+
+      .highlightBold1 {
+        font-size: 28pt;
+      }
+
+      .highlightBold2 {
+        font-size: 28pt;
+      }
+
+      .highlightBold3 {
+        font-size: 28pt;
+      }
+    }
+
+    @media screen and (max-width:576px) {
+      .images {
+        width: calc(100%);
+      }
+
+      .highlightBold1 {
+        font-size: 24pt;
+      }
+
+      .highlightBold2 {
+        font-size: 24pt;
+      }
+
+      .highlightBold3 {
+        font-size: 24pt;
+      }
+    }
+
+    /* @media (prefers-color-scheme:light){
+          body{
+            color:black;
+          }
+       } */
+  </style>
+
+  <!-- Custom styles for this template -->
+  <link href="carousel.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- dark mode  -->
+  <!-- <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+    <symbol id="check2" viewBox="0 0 16 16">
+      <path
+        d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
+    </symbol>
+    <symbol id="circle-half" viewBox="0 0 16 16">
+      <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+    </symbol>
+    <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+      <path
+        d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+      <path
+        d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z" />
+    </symbol>
+    <symbol id="sun-fill" viewBox="0 0 16 16">
+      <path
+        d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+    </symbol>
+  </svg> -->
+
+  <!-- <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+    <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button"
+      aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)">
+      <svg class="bi my-1 theme-icon-active" width="1em" height="1em">
+        <use href="#circle-half"></use>
+      </svg>
+      <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light"
+          aria-pressed="false">
+          <svg class="bi me-2 opacity-50" width="1em" height="1em">
+            <use href="#sun-fill"></use>
+          </svg>
+          Light
+          <svg class="bi ms-auto d-none" width="1em" height="1em">
+            <use href="#check2"></use>
+          </svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark"
+          aria-pressed="false">
+          <svg class="bi me-2 opacity-50" width="1em" height="1em">
+            <use href="#moon-stars-fill"></use>
+          </svg>
+          Dark
+          <svg class="bi ms-auto d-none" width="1em" height="1em">
+            <use href="#check2"></use>
+          </svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center " data-bs-theme-value="auto"
+          aria-pressed="true">
+          <svg class="bi me-2 opacity-50" width="1em" height="1em">
+            <use href="#circle-half"></use>
+          </svg>
+          Auto
+          <svg class="bi ms-auto d-none" width="1em" height="1em">
+            <use href="#check2"></use>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </div> -->
+
+  <!-- dark mode end -->
+  <header data-bs-theme="dark">
+    <!-- <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Carousel</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-success" type="submit">
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+      </nav> -->
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="nav-container">
+        <img src="./images/titleIcon.png" width="80px" height="50px">
+        <a class="navbar-brand" href="./index.html">Audi R8</a>
+        <!-- Hamburger Menu Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Collapsible Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- <li class="nav-item">
+              <a class="nav-link" href="#header-section">Home</a>
+            </li> -->
+            <li class="nav-item">
+              <a class="nav-link" id="login-toggle" accesskey="v" title="alt+v" href="./loginExp.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" accesskey="x" title="alt+x" href="./addNav.html">Configure</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" accesskey="d" title="alt+d" href="./homepage.html#btn360">3D Model</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" accesskey="c" title="alt+c" href="./contactInfo.html">Contact Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" accesskey="a" title="alt+a" href="./about_us.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div id="myCarousel" class="carousel slide mb-6">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+          aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <svg class="bd-placeholder-img" width="100%" height="95%" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <image href="./images/Carousal1.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />
+          </svg>
+          <div class="container">
+            <div class="carousel-caption text-start">
+              <h1 class="highlightBold1">"Unleash the Power"</h1>
+              <p class="opacity-75">
+                The Audi R8
+              </p>
+              <!-- <p>
+                  <a class="btn btn-lg btn-primary" href="#">Sign up today</a>
+                </p> -->
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item" data-bs-interval="5000" data-bs-ride="carousel">
+          <svg class="bd-placeholder-img" width="100%" height="95%" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <image href="./images/carousal7.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />
+          </svg>
+          <div class="container">
+            <div class="carousel-caption">
+              <h1 class="highlightBold2">Feel the Adrenaline<br>Unmatched Power</h1>
+              <p class="opacity-75">
+                Experience the thrill of pure adrenaline and unmatched power with every drive.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item" data-bs-interval="5000" data-bs-ride="carousel">
+          <svg class="bd-placeholder-img" width="100%" height="95%" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <image href="./images/Carousal5.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />
+          </svg>
+          <div class="container">
+            <div class="carousel-caption text-end">
+              <h1 class="highlightBold3">Engineered in Elegance</h1>
+              <p class="opacity-75">
+                Crafted with precision, designed for elegance.
+              </p>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- Marketing messaging and featurettes
+  ================================================== -->
+    <!-- Wrap the rest of the page in another container to center all the content. -->
+
+    <div class="container marketing">
+      <!-- Three columns of text below the carousel -->
+      <div class="row imgContainer">
+        <div class="images">
+          <div class="carName">
+            <span>Audi R8</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car1.jpg" alt="Image" />
+        </div>
+        <div class="images">
+          <div class="carName">
+            <span>Audi RS3 Sedan</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car22.jpg" alt="Image" />
+        </div>
+        <div class="images">
+          <div class="carName">
+            <span>Audi A5 Sportback</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car3.jpg" alt="Image" />
+        </div>
+        <div class="images">
+          <div class="carName">
+            <span>Audi S8</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car4.jpg" alt="Image" />
+        </div>
+        <div class="images">
+          <div class="carName">
+            <span>Audi S5</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car5.jpg" alt="Image" />
+        </div>
+        <div class="images">
+          <div class="carName">
+            <span>Audi RS5 Sportback</span>
+            <button type="button" class="view-btn" onclick="window.location.href='./homepage.html'">
+              View Car
+            </button>
+          </div>
+          <img class="w-100 h-100" src="./images/car6.jpg" alt="Image" />
+        </div>
+      </div>
+    </div>
+
+    <!-- /.row -->
+
+    <!-- START THE FEATURETTES -->
+
+    <hr class="featurette-divider" />
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">
+          The newly built Audi R8-S
+          <br><span class="text-body-secondary">"Born on the track. Built for the road."</span>
+        </h2>
+        <p class="lead">
+          The Audi R8 is a high-performance sports car known for its sleek design, powerful V10 engine, and advanced
+          Quattro all-wheel-drive system. Launched in 2006, it combines race-inspired technology with luxurious comfort,
+          offering exceptional handling and speed that appeals to both track enthusiasts and everyday drivers. The R8
+          stands out for its aluminum space frame, aerodynamic design, and precise engineering, reflecting Audi's
+          dedication to innovation and performance.
+        </p>
+      </div>
+      <div class="col-md-5">
+        <svg class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" width="500"
+          height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 500x500"
+          preserveAspectRatio="xMidYMid slice" focusable="false">
+          <foreignObject width="100%" height="100%">
+            <video id="myVideo" width="100%" height="100%" autoplay loop muted>
+              <source width="100%" height="100%" src="./images/video1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </foreignObject>
+
+        </svg>
+      </div>
+    </div>
+
+    <hr class="featurette-divider" />
+
+    <div class="row featurette">
+      <div class="col-md-7 order-md-2">
+        <h2 class="featurette-heading fw-normal lh-1">
+          YET ANOTHER CHAMPIONSHIP!!
+          <span class="text-body-secondary" style="font-size: 0.8em;"><br>at Repco
+            Supercars Championship</span>
+        </h2>
+        <p class="lead">
+          Racing teams equipped with the new Audi race car dominated the championship, showcasing Audi's engineering
+          excellence and performance-driven design. The new Audi’s advanced aerodynamics, powerful engine, and precise
+          handling gave racers a clear edge on the track, allowing them to consistently outpace the competition. With
+          each lap, drivers pushed the car to its limits, capitalizing on its stability and speed through challenging
+          turns and straightaways. Audi's relentless pursuit of racing innovation proved decisive, as the team clinched
+          victory, securing a championship win and solidifying Audi’s status in motorsport legends.
+
+        </p>
+      </div>
+      <div class="col-md-5 order-md-1" id="group">
+        <svg class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" width="500"
+          height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 500x500"
+          preserveAspectRatio="xMidYMid slice" focusable="false">
+          <!-- <title>Image</title> -->
+          <image href="./images/audi_group-featurette.jpg" alt="Group of racers with the Champion Audi R8" width="100%"
+            height="100%" />
+        </svg>
+      </div>
+    </div>
+
+    <hr class="featurette-divider" />
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">
+          Dare to drive it – if you can handle it.
+          <span class="text-body-secondary"></span>
+        </h2>
+        <p class="lead">
+          Powered by V10 engine, delivering an astounding 562 to 602 horsepower, depending on the model. This beastly
+          engine propels from 0 to 60 mph in as little as 3.1 seconds, with a top speed of up to 205 mph. The R8’s
+          lightning-fast acceleration, coupled with its Quattro all-wheel-drive system, provides unbeatable traction and
+          precision handling, making it a high-performance machine built to thrill at any speed.
+        </p>
+      </div>
+      <div class="col-md-5">
+        <svg class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" width="500"
+          height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 500x500"
+          preserveAspectRatio="xMidYMid slice" focusable="false">
+          <image href="./images/A244334_web_960.jpg" alt="Green Color Audi" width="100%" height="100%" />
+        </svg>
+      </div>
+    </div>
+
+    <hr class="featurette-divider" />
+
+    <!-- /END THE FEATURETTES -->
+    </div>
+    <!-- /.container -->
+
+    <!-- FOOTER -->
+    <!-- <footer class="container">
+        <p class="float-end"><a href="#">Back to top</a></p>
+        <p>
+          &copy; 2017–2024 Company, Inc. &middot;
+          <a href="#">Privacy</a> &middot; <a href="#">Terms</a>
+        </p>
+      </footer> -->
+    <footer class="footer-section">
+      <p>&copy; 2024 Audi AG. All rights reserved. | Experience the Thrill of the Audi R8</p>
+    </footer>
+
+  </main>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js">
+
+    
+
+
+    const video = document.getElementById("myVideo");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Check and apply reduced motion setting when the page loads
+    if (prefersReducedMotion.matches) {
+        video.pause(); // Pause video if reduced motion is preferred
+    } else {
+        video.play(); // Play video if no reduced motion preference
+    }
+
+    // Listen for changes in the reduced motion setting
+    prefersReducedMotion.addEventListener("change", (e) => {
+        if (e.matches) {
+            video.pause(); // Pause video when reduced motion is enabled
+        } else {
+            video.play(); // Resume or start video when reduced motion is disabled
+        }
+    });
+    
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="./assets/js/color-modes.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Audi - Innovation, Luxury, and Performance">
+    <link rel="icon" type="image/svg" href="./images/titleIcon.png">
+    <title>Audi | About Us</title>
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/carousel/"
+    />
+    <link rel="stylesheet" href="carousel.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"
+    />
+
+    <link href="./assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body{
+        background-color: white;
+        font-family: Porsche Next, Arial Narrow, Arial, Heiti SC, SimHei, sans-serif;
+        }
+        .header{
+            margin-top: 3.2%;
+        }
+        .bg-dark
+        {
+            background-color: #212529 !important;;
+        }
+        .header, .footer {
+            background-color: #000;
+            color: #fff;
+        }
+        .header h1, .header p {
+            color: #fff;
+        }
+        .nav-container{
+            margin: 1%;
+            display: flex;
+            flex-wrap: inherit;
+            justify-content: space-between;
+            width: 95%;
+        }
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .navbar-dark .navbar-toggler-icon {
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"%3E%3Cpath stroke="rgba%280, 0, 0, 0.5%29" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"/%3E%3C/svg%3E');
+        }
+        #navbarNav a{
+            color: white;
+        }
+
+        #navbarNav a:hover{
+            background-color: #ffffff36;
+        }
+        .about-section {
+            background-color: #f4f4f4;
+            padding: 50px 20px;
+        }
+        .mission-section, .vision-section {
+            padding: 50px 20px;
+        }
+        .highlight-text {
+            color: #d41317;
+            font-weight: bold;
+        }
+        .footer-section {
+        background-color: #212529;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 14px;
+        position: absolute;
+        width: 100%;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+     <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="nav-container">
+            <img src="./images/titleIcon.png" width="80px" height="50px">
+            <a class="navbar-brand" href="./index.html">Audi R8</a>
+            <!-- Hamburger Menu Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Collapsible Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" accesskey="x" title="alt+x" href="./addNav.html">Configure</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" accesskey="d" title="alt+d" href="./homepage.html#btn360">3D Model</a>
+                      </li>
+                    <li class="nav-item">
+                        <a class="nav-link" accesskey="c" title="alt+c" href="./contactInfo.html">Contact Us</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#about-section">About R8</a>
+                    </li> -->
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#footer-section">Login</a>
+                    </li> -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="header text-center py-5">
+        <h1>About Audi</h1>
+        <p>Discover our legacy of <span class="highlight-text">Innovation, Luxury, and Performance</span></p>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section container text-center">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <h2>Who We Are</h2>
+                <p>Audi is a symbol of excellence in the automotive industry, known for its commitment to innovation, luxury, and performance. Since our inception, we have continuously evolved to push boundaries and set new standards in design and technology.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="mission-section container text-center">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <h2>Our Mission</h2>
+                <p>At Audi, our mission is to shape the future of premium mobility by creating experiences that go beyond driving. We are dedicated to redefining luxury and delivering a driving experience like no other.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision Section -->
+    <div class="vision-section container text-center">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <h2>Our Vision</h2>
+                <p>Our vision is to lead the automotive industry with forward-thinking innovation and sustainability. As we look to the future, we aim to be pioneers in electric mobility, digitalization, and autonomous driving.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <!-- <div class="footer text-center py-3">
+        <p>&copy; Audi 2024. All rights reserved. Follow us on 
+            <a href="#" class="highlight-text">Instagram</a> | 
+            <a href="#" class="highlight-text">Facebook</a> |
+            <a href="#" class="highlight-text">X</a>
+        </p>
+    </div> -->
+    <footer class="footer-section">
+        <p>&copy; Audi 2024. All rights reserved. Follow us on 
+            <a href="#" class="highlight-text">Instagram</a> | 
+            <a href="#" class="highlight-text">Facebook</a> |
+            <a href="#" class="highlight-text">X</a>
+        </p>
+      </footer>
+
+    <!-- Bootstrap JS, Popper.js, and jQuery -->
+    <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
